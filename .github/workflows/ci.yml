@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} · 全量门禁
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 全量门禁：语法检查 + 全部 node:test 用例 + 全部静态守卫（含变异自检）
+      - name: npm test
+        run: npm test
+
+      # 内联块与 shared/ canonical 源必须逐字节一致
+      - name: 内联库同步校验
+        run: node scripts/sync-inline-libs.js --check

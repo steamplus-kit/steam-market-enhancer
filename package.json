@@ -1,0 +1,33 @@
+{
+  "name": "steam-market-enhancer",
+  "version": "3.10.4",
+  "description": "Steam 社区市场增强 —— 脚本本体是单文件 steam-market-enhancer.user.js，本仓提供离线测试与静态守卫",
+  "license": "MIT",
+  "author": "SmallRob",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SmallRob/steam-market-enhancer.git"
+  },
+  "homepage": "https://github.com/SmallRob/steam-market-enhancer",
+  "bugs": {
+    "url": "https://github.com/SmallRob/steam-market-enhancer/issues"
+  },
+  "keywords": [
+    "steam",
+    "steamcommunity",
+    "market",
+    "userscript",
+    "tampermonkey",
+    "violentmonkey"
+  ],
+  "scripts": {
+    "test": "node test/run-all.js",
+    "check": "node --check steam-market-enhancer.user.js",
+    "guards": "node test/verify-static-guards.js",
+    "sync": "node scripts/sync-inline-libs.js",
+    "sync:check": "node scripts/sync-inline-libs.js --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

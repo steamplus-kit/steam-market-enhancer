@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+
+# 日志与临时产物
+*.log
+npm-debug.log*
+_tmp_*/
+tmp/
+.cache/
+
+# 本地环境（不要提交真实账号 / Token）
+.env
+.env.local
+*.local.json
