@@ -44,7 +44,7 @@
 ### 测试与守卫
 - 新增 `test/test-v3.10.0-card-sell.js`（纯函数行为 + 接线守卫 + 变异自检），已登记 `test/run-all.js`。
 - 旧版本号守卫（v3.2.0 / v3.4.0 / v3.7.0 / v3.7.1 / v3.7.2 / v3.7.3）与对话框调用形态断言（v3.8.0 / v3.9.0）随版本更新。
-- 版本：`@version` / `const VERSION` / README / UPDATE 同步 3.10.0；本文件 `logs/CHANGELOG-3.10.0.md`。
+- 版本：`@version` / `const VERSION` / README / UPDATE 同步 3.10.0；本文件 `CHANGELOG.md`。
 
 ## v3.9.0（2026-12-19） · SIM v1.3 借鉴包：逐行改价 + 搜索扫描提速 + 失败不丢件
 
@@ -133,8 +133,8 @@ v3.8.0 已对齐分层 TTL / 软失败语义 / 可中止引擎 / 精确压价 / 
 
 ### 文档
 
-- README.md / UPDATE.md 当前版本与 v3.9.0 章节；本文件 logs/CHANGELOG-3.9.0.md。
-- `docs/script-versions.md` / `docs/repo-index.md` 由生成器同步（勿手改）。
+- README.md / UPDATE.md 当前版本与 v3.9.0 章节；本文件 CHANGELOG.md。
+- `内部文档` / `内部文档` 由生成器同步（勿手改）。
 
 ## v3.8.0（2026-12-19） · SIM 借鉴包：出售引擎护栏 + 取价提速 + 出售选中
 
@@ -221,8 +221,8 @@ MIT 思路参考，非代码复制；在线 demo https://princey.cn/steam-invent
 
 ### 文档
 
-- README.md / UPDATE.md 当前版本与 v3.8.0 章节；本文件 logs/CHANGELOG-3.8.0.md。
-- `docs/script-versions.md` 由生成器同步（勿手改）。
+- README.md / UPDATE.md 当前版本与 v3.8.0 章节；本文件 CHANGELOG.md。
+- `内部文档` 由生成器同步（勿手改）。
 
 ## v3.7.3（2026-12-15） · 修复交易索引缓存被丢弃、导出反复要求重新索引
 
@@ -531,7 +531,7 @@ v3.7.0 已把交易记录抓取迁到 `QueryMyHistory` 并新增 `.xlsx` 导出�
 存储占用（UTF-8） | cache=… | KV(IDB 镜像)=… | settings(IDB 镜像)=… | GM=… | localStorage(sme_*)=…
 ```
 
-但它只走 `L()`（控制台日志），并且在 GM 占用 ≥ 8 MiB 时 `W()` 告警。**用户看不到** —— 而「插件到底占了多少空间 / 为什么越来越慢」恰恰是最常被问的问题。借鉴分析（`docs/BORROWING-ANALYSIS-STEAM-PLUS.md`）里 Steam Plus 的「存储用量仪表」正是这一块。
+但它只走 `L()`（控制台日志），并且在 GM 占用 ≥ 8 MiB 时 `W()` 告警。**用户看不到** —— 而「插件到底占了多少空间 / 为什么越来越慢」恰恰是最常被问的问题。借鉴分析（`内部借鉴分析文档`）里 Steam Plus 的「存储用量仪表」正是这一块。
 
 ## 一、改了什么
 
@@ -570,7 +570,7 @@ v3.1.1 的改动被夹带在 commit `733d8a2`（标题是「feat(steam-game-libr
 |---|---|---|
 | 1 | `@version` 改到 `3.1.1`，但 `const VERSION` 还在 `'3.1.0'` | **12 组旧守卫集体变红**（全是「版本号一致」断言） |
 | 2 | `@require` 换成 Greasyfork 版本钉版，但 v2.9.2 守卫把「必须含 `@2788cfb`」写死了 | **1 组守卫失配**（v2.9.2 红灯） |
-| 3 | 中文 `@description` 里的「挂单：…」整段被删，英文 `@description:en` 却留着 `Listing:` 段 | 中英描述不一致；且与 AGENTS.md「市场增强自有的挂单能力**一律保留**，别连坐删」冲突 |
+| 3 | 中文 `@description` 里的「挂单：…」整段被删，英文 `@description:en` 却留着 `Listing:` 段 | 中英描述不一致；且与 项目约定「市场增强自有的挂单能力**一律保留**，别连坐删」冲突 |
 | 4 | `README.md` 仍写「当前版本 3.1.0」 | 文档漂移 |
 | 5 | `UPDATE.md` 仍写「当前版本 3.1.0」 | 文档漂移 |
 
@@ -694,7 +694,7 @@ v3.1.0 的 changelog 自己写了这条边界：
 
 ## v3.1.0（2026-11-29） · 原地改价优先 + 服务端费率核验 + 价格快照过期守卫
 
-参考 `reference/Steam-Economy-Enhancer-Upgraded.js`（SEE Upgraded 7.7.2）的新市场写操作范式。先划边界：
+参考 [Steam Economy Enhancer Upgraded](https://greasyfork.org/scripts/607638) 7.7.2 的新市场写操作范式。先划边界：
 
 | 能力 | 资产风险 | 结论 |
 |---|---|---|
@@ -904,7 +904,7 @@ SIH 拆包借鉴 **Step 2**（写操作扩张）的落地版本。先划边界�
 
 ## v2.12.0（2026-11-25） · 成交量柱 + 跨页批量下架自动化
 
-推进 SIH 拆包借鉴 **Step 1**（见 `docs/sih-unpack-analysis.md` 候选 #2 与写操作分析）。
+推进 SIH 拆包借鉴 **Step 1**（见 `内部 SIH 拆包分析` 候选 #2 与写操作分析）。
 
 ## 新增
 
@@ -950,7 +950,7 @@ SIH 拆包借鉴 **Step 2**（写操作扩张）的落地版本。先划边界�
 
 - 纯计算层 `smeLowSellGuard` + 参考源组装 `smeLowSellReference`，标记块独立
 - `test/test-v2.11.0-low-sell-guard.js`：16 项（含 2 项变异验证），注册进统一 runner
-- `@version` / `const VERSION` / README / UPDATE.md / docs/script-versions.md 同步
+- `@version` / `const VERSION` / README / UPDATE.md / 内部文档 同步
 
 ## v2.9.3（2026-11-21） · 防假求购检测
 
@@ -1198,7 +1198,7 @@ v2.5.0 的溢价率靠「订单深度页把 `data.lowestSell` 传进来」，
 
 > 基线：v2.2.3
 > 驱动：第三方脚本「悠悠有品饰品折扣率计算」（ScriptCat #8940）的机制审读 + 一线实测
-> 关联：`docs/market-ratio-design.md`（v1.9.0 跨平台挂刀比价设计）
+> 关联：`内部比价索引设计文档`（v1.9.0 跨平台挂刀比价设计）
 
 ---
 
@@ -1306,7 +1306,7 @@ parseFloat("1,234.56") === 1     // 遇千分位逗号就截断
 
 > 基线：v2.2.0
 > 驱动：外部代码审查报告（针对 v2.0.2 写的，本版逐条核对后落地）
-> 关联：`docs/fx-quote-design.md`（v2.2.0 的汇率面板重构）
+> 关联：`内部汇率报价设计文档`（v2.2.0 的汇率面板重构）
 
 ---
 
@@ -1465,10 +1465,10 @@ v2.2.0 修的是「算得准不准」，这批修的是**「功能根本没生�
 | 条目 | 不做的理由 |
 |---|---|
 | #9 URL 变化改 hook history | 收益低（800ms 间隔只做一次字符串比较，开销可忽略）、风险高（SPA 导航检测是全插件的承重墙，改坏了详情页/浏览页/库存页的切换全废）。留到有实机回归手段时再做 |
-| #12 `@require` 锁 commit | 与仓库既有约定冲突（`docs/market-ratio-design.md` 明确「数据索引走 `@main` 不钉 commit」）。供应链策略应全仓统一决策，不宜在这次修 bug 里夹带 |
+| #12 `@require` 锁 commit | 与仓库既有约定冲突（`内部比价索引设计文档` 明确「数据索引走 `@main` 不钉 commit」）。供应链策略应全仓统一决策，不宜在这次修 bug 里夹带 |
 | #11 批量事务 | 审查方自己标注「影响不大，列出备查」；迁移是一次性的 |
 | #14 `SME_CONTAINER_SELECTOR` 统一 | 可维护性改进，与静默故障无关，风险大于收益；留作清理项 |
-| #15 拆分源文件 + 构建脚本 | 大重构。v2.2.0 已先做了共享库的内联同步脚本（`scripts-tools/sync-inline-libs.js`），算半个前置 |
+| #15 拆分源文件 + 构建脚本 | 大重构。v2.2.0 已先做了共享库的内联同步脚本（`scripts/sync-inline-libs.js`），算半个前置 |
 
 ---
 
@@ -1489,7 +1489,7 @@ v2.2.0 修的是「算得准不准」，这批修的是**「功能根本没生�
 
 > 基线：v2.1.0
 > 驱动：需求 —— 拿第三方「Steam 汇率悬浮窗」脚本做参照，审一遍市场增强插件的「汇率报价」功能
-> 设计文档：`docs/fx-quote-design.md`
+> 设计文档：`内部汇率报价设计文档`
 > 参照脚本：`TM-JB/scripts/STEAM/STEAM-huilvjiaqing.user.js` v6.6.6（俄区）
 
 ---
@@ -1638,7 +1638,7 @@ v2.1.0 里并存两套汇率引擎：
 | **改** `shared/fx-core.lib.js` | 宽表模式（opt-in）、`load()` 单飞、Frankfurter 新域名 + 旧域名兜底、`getRate()` 同步取价 |
 | **改** `shared/test/fx-core.test.js` | 15 → 17 个用例（新增「旧域名兜底」「宽表逐币种合并」） |
 | **改** `shared/test/inline-sync.test.js` | 内联清单加 `fxq.lib.js`；新增「v2.2.0 四项改造必须真实接线」断言 |
-| **新增** `scripts-tools/sync-inline-libs.js` | 把 `shared/` 的库重新内联进各 userscript（`--check` 只校验）。以前改完库要手工拼，迟早漏 |
+| **新增** `scripts/sync-inline-libs.js` | 把 `shared/` 的库重新内联进各 userscript（`--check` 只校验）。以前改完库要手工拼，迟早漏 |
 | **新增** `steam-market-enhancer/test/test-fxq-static.js` | 5 条静态守卫：禁硬编码汇率常数 / 禁千分位解析反模式 / 禁绕 FxCore 直连 AS / 强制不确定度标注 / 版本与接线 |
 | **改** `steam-market-enhancer/test/run-all.js` | 登记新用例与新守卫（**不登记 = 防护关闭**） |
 
@@ -2003,7 +2003,7 @@ attempt 0/1/2 → 30s / 60s / 120s，各加 ±25% 抖动
 ## v1.6.6 · Markdown 导出适配 markdown-reader.js
 
 > 基线：v1.6.5
-> 驱动：用户反馈「导出的 md 存在转义问题」，并指明消费方是 `scripts-tools/markdown-reader.js`
+> 驱动：用户反馈「导出的 md 存在转义问题」，并指明消费方是 `内部 Markdown 导出工具`
 > 样本：`E:/Downloads/steam-market-history-2026-10-18-08-22-53.md`（632,598 字节 / 5,401 行）
 
 ---
@@ -2022,7 +2022,7 @@ attempt 0/1/2 → 30s / 60s / 120s，各加 ±25% 抖动
 
 ### 1.2 根因：markdown-reader.js 不支持反斜杠转义
 
-`scripts-tools/markdown-reader.js` 的 `MarkdownParser`（第 704 行起）：
+`内部 Markdown 导出工具` 的 `MarkdownParser`（第 704 行起）：
 
 ```js
 parseTables(text) {
@@ -2848,7 +2848,7 @@ v1.6.0 的汇总是一个单弹窗 + 三个子标签（按物品 / 按游戏 / �
 没有时间维度。v1.6.1 把它升级成**顶部标签栏的统一分析窗口**（对齐两个参考脚本的
 `ensureAnalysisShell` + `activatePanel` 模式），并补齐曲线、分布、日历三种可视化。
 
-结构借鉴（保持本仓库既有命名与设计令牌，不直接照搬参考脚本的 `slc-` / `shc-` 前缀）：
+结构借鉴（保持本项目既有命名与设计令牌，不直接照搬参考脚本的 `slc-` / `shc-` 前缀）：
 
 | 参考脚本 | 借鉴内容 | 落点 |
 | --- | --- | --- |

@@ -3180,7 +3180,7 @@ const _TOAST_MS = 3000;
     }
 
     // ==================== v2.0.0 统一存储层（IndexedDB） ====================
-    // 背景（见 docs/market-enhancer-research-2026-11.md §1.3）：
+    // 背景（见 内部调研报告 §1.3）：
     //   旧版存储是**四轨并存** —— 设置走 GM_getValue、缓存走 localStorage、
     //   池子/比价走 GM、补充包/MR/库存又走 localStorage。
     //   后果：① localStorage 5MB 配额被缓存吃掉并频繁触发 QuotaExceededError
@@ -14776,7 +14776,7 @@ ${xAxisSVG}
     // v3.6.0：双方价值汇总（件数按物品统计、金额复用格子标签价）+ 交易栏常驻价格标签
     // 来自社区补丁，**作者 gyq180**（ScriptCat 反馈 #2309，
     // https://github.com/gyq180/steam-market-enhancer-patch ）。合并时另补 4 处评审修正，
-    // 详见 logs/CHANGELOG-3.6.0.md。
+    // 详见 CHANGELOG.md（v3.6.0 章节）。
     let tradeObserver = null;
 
     /** 初始化多件出售页（1.4.5 新增：自动填充价格 + 定价模式增强） */
@@ -25049,7 +25049,7 @@ ${peakSvg}${firstSvg}${dot}${xaxis}
     }
 
     // ==================== v2.2.0 汇率报价参考（美金卡 + CS2 箱子） ====================
-    // 口径（2026-11-06 一线实测校准，详见 docs/fx-quote-design.md）：
+    // 口径（2026-11-06 一线实测校准，详见 内部汇率报价设计文档）：
     //   · 箱子净汇率 = BUFF 前三档均价(CNY) ÷ Steam 24h 中位价(USD) × (1 − BUFF手续费)
     //     两侧都用稳健统计量：Steam 的 lowest_price 可能是错价挂单
     //     （实测 Kilowatt lowest 隐含 6.3333 vs median 隐含 6.6667，差 5%），
@@ -27124,7 +27124,7 @@ ${peakSvg}${firstSvg}${dot}${xaxis}
     //   ③ 纯计算：定价策略 / 价格提醒 / 库存浮盈 / 交易冷却
     //
     // ⚠️ v2.0.0 的起因：Steam 市场页面已整体改版为 React SSR，旧版标记全部失效。
-    //    详见 docs/market-enhancer-research-2026-11.md。
+    //    详见 内部调研报告。
 
     // ------------------------------------------------------------------
     // ① 货币映射（单一事实源）

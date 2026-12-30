@@ -86,7 +86,7 @@ function extractBlock(src, startRe) {
 /**
  * v2.0.0 纯计算层（SME-PURE-LAYER）。
  * 货币映射与手续费取整口径已迁到这里 —— 旧的 CURRENCY_CODES_TO_ROUND /
- * CURRENCY_ID_TO_CODE 字面量表已废弃（见 docs/market-enhancer-research-2026-11.md）。
+ * CURRENCY_ID_TO_CODE 字面量表已废弃（见内部调研报告）。
  */
 const PURE_LAYER = (() => {
     const a = SCRIPT_SRC.indexOf('// ==================== v2.0.0 纯计算层开始（SME-PURE-LAYER）');
